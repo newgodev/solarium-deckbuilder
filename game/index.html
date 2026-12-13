@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLARIUM — Clockwork Conservatory Deckbuilder</title>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <canvas id="stageCanvas" class="stage-canvas" aria-label="Solarium Conservatory Stage"></canvas>
+
+    <!-- Persistent Top Brass HUD Bar -->
+    <header id="topHud" class="top-hud hidden">
+      <div class="hud-left">
+        <span class="brand-badge">☀ SOLARIUM</span>
+        <div class="stat-pill hp-pill" id="hudHp" title="Keeper Vitality">♥ 74 / 74</div>
+        <div class="stat-pill gold-pill" id="hudGold" title="Conservatory Gold">◈ 95g</div>
+        <div class="stat-pill floor-pill" id="hudFloor">Wing I · Floor 1/12</div>
+      </div>
+      <div class="hud-relics" id="hudRelics" aria-label="Active Relics"></div>
+      <div class="hud-right">
+        <button id="btnDeckView" class="hud-btn" type="button" title="Inspect Full Deck">Deck (10)</button>
+        <span class="seed-pill" id="hudSeed">#77</span>
+        <button id="btnMute" class="hud-btn icon-btn" type="button" title="Toggle Audio [M]">🔊</button>
+        <button id="btnNewRun" class="hud-btn" type="button" title="Start Fresh Seeded Expedition">New Run</button>
+      </div>
+    </header>
+
+    <!-- Clickable Map Nodes Layer -->
+    <section id="mapOverlay" class="map-overlay hidden" aria-label="Expedition Map">
+      <div id="mapNodes" class="map-nodes"></div>
+      <footer id="mapLegend" class="map-legend"></footer>
+    </section>
+
+    <!-- Interactive Combat Console (Energy, Resonance, Hand, Piles, End Turn) -->
+    <section id="combatHud" class="combat-hud hidden" aria-label="Combat Controls">
+      <div class="combat-left-col">
+        <div id="resonanceBox" class="resonance-box" title="Play 4 cards in a turn to trigger SOLAR BLOOM (+1 Energy, +4 Aegis, Draw 1)">
+          <div class="res-label">SOLAR BLOOM <span id="resCount">0/4</span></div>
+          <div id="resPips" class="res-pips"></div>
+        </div>
+        <div class="orb-and-pile">
+          <div id="energyOrb" class="energy-orb" title="Sun-Drop Energy">
+            <span id="energyVal">3</span><span class="energy-sep">/</span><span id="energyMax">3</span>
+          </div>
+          <button id="btnDrawPile" class="pile-btn draw-pile" type="button" title="Inspect Draw Pile [D]">
+            <span class="pile-count" id="drawCount">5</span>
+            <span class="pile-label">DRAW [D]</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="combat-hand-wrap">
+        <div id="combatToast" class="combat-toast"></div>
+        <div id="handContainer" class="hand-container"></div>
+      </div>
+
+      <div class="combat-right-col">
+        <button id="btnEndTurn" class="end-turn-btn" type="button" title="End Player Turn [E or Space]">
+          END TURN <span class="key-hint">[E]</span>
+        </button>
+        <div class="right-piles">
+          <button id="btnDiscardPile" class="pile-btn discard-pile" type="button" title="Inspect Discard Pile [X]">
+            <span class="pile-count" id="discardCount">0</span>
+            <span class="pile-label">DISCARD [X]</span>
+          </button>
+          <button id="btnExhaustPile" class="pile-btn exhaust-pile" type="button" title="Inspect Exhaust & Powers">
+            <span class="pile-count" id="exhaustCount">0</span>
+            <span class="pile-label">EXHAUST</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-Screen Overlays: Title / Reward / Forge / Merchant / Event / Victory / Defeat -->
+    <section id="screenOverlay" class="screen-overlay hidden"></section>
+
+    <!-- Pile / Deck Inspector Modal -->
+    <section id="pileModal" class="pile-modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-panel">
+        <div class="modal-header">
+          <h2 id="pileModalTitle">Deck</h2>
+          <button id="btnClosePile" class="hud-btn" type="button">Close [Esc]</button>
+        </div>
+        <div id="pileModalGrid" class="modal-card-grid"></div>
+      </div>
+    </section>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
